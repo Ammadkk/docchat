@@ -53,7 +53,7 @@ export function Sidebar(props: Props) {
       <div className="px-3">
         <button
           onClick={props.onNewChat}
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-500"
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white transition-[background-color,transform] duration-150 hover:bg-indigo-500 active:scale-[0.98]"
         >
           <Plus className="size-4" /> New chat
         </button>
@@ -87,11 +87,11 @@ export function Sidebar(props: Props) {
           {!conversations.data?.length && <p className="px-1 text-xs text-zinc-500">No chats yet.</p>}
           <ul className="space-y-0.5">
             {conversations.data?.map((c) => (
-              <li key={c.id} className="group flex items-center">
+              <li key={c.id} className="group flex animate-fade-in items-center">
                 <button
                   onClick={() => props.onSelectConversation(c.id)}
                   className={cn(
-                    "flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800/60",
+                    "flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800/60",
                     c.id === props.activeConversationId &&
                       "bg-zinc-200/70 font-medium dark:bg-zinc-800",
                   )}
@@ -102,7 +102,7 @@ export function Sidebar(props: Props) {
                 </button>
                 <button
                   onClick={() => props.onDeleteConversation(c.id)}
-                  className="px-1 text-zinc-400 opacity-0 group-hover:opacity-100 hover:text-red-500 focus:opacity-100"
+                  className="px-1 text-zinc-400 opacity-0 transition-opacity group-hover:opacity-100 hover:text-red-500 focus:opacity-100"
                   aria-label="Delete chat"
                 >
                   <Trash2 className="size-3.5" />
@@ -115,7 +115,10 @@ export function Sidebar(props: Props) {
 
       <footer className="flex items-center gap-2 border-t border-zinc-200 px-4 py-3 text-xs text-zinc-500 dark:border-zinc-800">
         <span
-          className={cn("size-2 shrink-0 rounded-full", ok ? "bg-emerald-500" : "bg-amber-500")}
+          className={cn(
+            "size-2 shrink-0 rounded-full transition-colors duration-500",
+            ok ? "bg-emerald-500" : "bg-amber-500",
+          )}
           title={props.healthError ? "Backend unreachable" : props.health?.llm_message}
         />
         <span className="min-w-0 flex-1 truncate">
@@ -130,7 +133,9 @@ export function Sidebar(props: Props) {
           className="rounded p-1 hover:bg-zinc-200 dark:hover:bg-zinc-800"
           aria-label="Toggle dark mode"
         >
-          {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
+          <span key={dark ? "sun" : "moon"} className="flex animate-pop">
+            {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
+          </span>
         </button>
       </footer>
     </nav>

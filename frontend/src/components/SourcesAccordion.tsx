@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AlertTriangle, BookOpen } from "lucide-react";
+import { AlertTriangle, BookOpen, ChevronDown } from "lucide-react";
 import type { Source } from "../api/client";
 import { cn, pageLabel } from "../lib/utils";
 import { sourceToTarget, type PdfTarget } from "./CitationChip";
@@ -18,12 +18,12 @@ export function SourcesAccordion({ sources, onOpen }: Props) {
 
   return (
     <details className="group mt-3 rounded-lg border border-zinc-200 text-sm dark:border-zinc-800">
-      <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-2 text-zinc-600 select-none dark:text-zinc-400">
+      <summary className="flex cursor-pointer list-none items-center gap-2 rounded-lg px-3 py-2 text-zinc-600 transition-colors select-none hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100">
         <BookOpen className="size-4" />
         <span>
           {cited.length ? `${cited.length} cited source${cited.length > 1 ? "s" : ""}` : "Retrieved sources"}
         </span>
-        <span className="ml-auto text-xs text-zinc-400 group-open:hidden">show</span>
+        <ChevronDown className="ml-auto size-4 text-zinc-400 transition-transform duration-200 group-open:rotate-180" />
       </summary>
       <ul className="divide-y divide-zinc-200 border-t border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
         {visible.map((s) => (
@@ -31,7 +31,7 @@ export function SourcesAccordion({ sources, onOpen }: Props) {
             <button
               onClick={() => onOpen(sourceToTarget(s))}
               className={cn(
-                "block w-full px-3 py-2 text-left hover:bg-zinc-50 dark:hover:bg-zinc-900",
+                "block w-full px-3 py-2 text-left transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-900",
                 !s.cited && "opacity-60",
               )}
             >

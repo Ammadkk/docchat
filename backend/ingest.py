@@ -24,9 +24,13 @@ def ingest_document(doc_id: str) -> None:
         try:
             pages = extract_pages(doc.path)
             doc.page_count = len(pages)
+            doc.ocr_pages = sum(1 for p in pages if p.get("ocr"))
             if not has_text(pages):
                 raise ValueError(
-                    "No extractable text. This looks like a scanned PDF; OCR is not supported yet."
+                    "No text found, even with OCR. The pages may be blank or unreadable."
+                    if settings.ocr_enabled
+                    else "No extractable text. This looks like a scanned PDF; "
+                    "enable OCR with DOCCHAT_OCR_ENABLED=true."
                 )
             chunks = chunk_pages(pages, settings.chunk_tokens, settings.chunk_overlap_tokens)
             embeddings = embed_passages([c.text for c in chunks])
@@ -37,7 +41,10 @@ def ingest_document(doc_id: str) -> None:
             doc.chunk_count = len(chunks)
             doc.status = "ready"
             doc.error = None
-            log.info("Ingested %s: %d pages, %d chunks", doc.filename, len(pages), len(chunks))
+            log.info(
+                "Ingested %s: %d pages (%d OCR'd), %d chunks",
+                doc.filename, len(pages), doc.ocr_pages, len(chunks),
+            )
         except Exception as exc:
             log.exception("Ingestion failed for %s", doc.filename)
             doc.status = "failed"

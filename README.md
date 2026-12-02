@@ -169,7 +169,7 @@ frontend/src/
 - [ ] Eval results on public PDFs (dataset of 30–50 questions)
 - [ ] Tune the similarity threshold, chunk size and reranker
 - [ ] Settings panel (model, top-k, reranker)
-- [ ] OCR for scanned PDFs
+- [x] OCR for scanned PDFs (RapidOCR, free and offline)
 - [ ] Docker Compose (backend + Ollama + frontend)
 
 ## License

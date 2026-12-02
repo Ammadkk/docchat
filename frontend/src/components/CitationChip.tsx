@@ -35,7 +35,7 @@ export function CitationChip({ n, source, onOpen }: Props) {
       disabled={!source}
       onClick={() => source && onOpen(sourceToTarget(source))}
       className={cn(
-        "mx-0.5 inline-flex h-[1.15rem] min-w-[1.15rem] -translate-y-px items-center justify-center rounded-full px-1 align-middle text-[0.7rem] leading-none font-semibold no-underline transition-colors",
+        "mx-0.5 inline-flex h-[1.15rem] min-w-[1.15rem] -translate-y-px items-center justify-center rounded-full px-1 align-middle text-[0.7rem] leading-none font-semibold no-underline transition-[color,background-color,transform] duration-150 hover:-translate-y-0.5 active:translate-y-0",
         !source && "cursor-default bg-zinc-200 text-zinc-500 dark:bg-zinc-800",
         source &&
           !source.low_confidence &&

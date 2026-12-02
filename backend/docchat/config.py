@@ -32,6 +32,12 @@ class Settings(BaseSettings):
     use_reranker: bool = False
     reranker_model: str = "BAAI/bge-reranker-base"
 
+    # OCR for scanned pages (RapidOCR on ONNX Runtime; free, offline, unlimited)
+    ocr_enabled: bool = True
+    ocr_dpi: int = 200  # render resolution; 150 is faster, 300 helps with small print
+    ocr_min_page_chars: int = 20  # a page with less text than this (and an image) is OCR'd
+    ocr_min_confidence: float = 0.5  # drop recognised lines scoring below this
+
     # Chunking
     chunk_tokens: int = 500
     chunk_overlap_tokens: int = 75

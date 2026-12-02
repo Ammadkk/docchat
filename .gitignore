@@ -19,3 +19,6 @@ backend/evals/results*.md
 .vscode/
 .idea/
 .DS_Store
+
+# Internal planning notes (local only)
+PROJECT_PLAN.md

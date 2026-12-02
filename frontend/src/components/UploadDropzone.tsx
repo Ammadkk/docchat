@@ -19,9 +19,9 @@ export function UploadDropzone({ onFiles, uploading }: Props) {
     <div
       {...getRootProps()}
       className={cn(
-        "cursor-pointer rounded-lg border-2 border-dashed px-3 py-4 text-center text-sm transition-colors",
+        "cursor-pointer rounded-lg border-2 border-dashed px-3 py-4 text-center text-sm transition-[color,background-color,border-color,transform] duration-200",
         isDragActive
-          ? "border-indigo-500 bg-indigo-50 dark:bg-indigo-950/40"
+          ? "scale-[1.02] border-indigo-500 bg-indigo-50 dark:bg-indigo-950/40"
           : "border-zinc-300 hover:border-indigo-400 dark:border-zinc-700",
         uploading && "cursor-wait opacity-60",
       )}

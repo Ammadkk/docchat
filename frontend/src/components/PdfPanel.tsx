@@ -57,7 +57,7 @@ export function PdfPanel({ target, onClose }: Props) {
   );
 
   return (
-    <aside className="flex min-h-0 w-full flex-col border-l border-zinc-200 bg-zinc-50 lg:w-[45%] dark:border-zinc-800 dark:bg-zinc-900/50">
+    <aside className="flex min-h-0 w-full animate-slide-in-right flex-col border-l border-zinc-200 bg-zinc-50 lg:w-[45%] dark:border-zinc-800 dark:bg-zinc-900/50">
       <header className="flex items-center gap-2 border-b border-zinc-200 px-3 py-2 dark:border-zinc-800">
         <span className="min-w-0 flex-1 truncate text-sm font-medium" title={target.filename}>
           {target.filename}
@@ -98,13 +98,16 @@ export function PdfPanel({ target, onClose }: Props) {
           loading={<Spinner />}
           error={<p className="text-sm text-red-500">Couldn't load this PDF.</p>}
         >
-          <Page
-            pageNumber={page}
-            width={width}
-            customTextRenderer={renderText}
-            loading={<Spinner />}
-            className="mx-auto shadow-md"
-          />
+          {/* Keyed by page so turning pages fades the new one in. */}
+          <div key={page} className="animate-fade-in">
+            <Page
+              pageNumber={page}
+              width={width}
+              customTextRenderer={renderText}
+              loading={<Spinner />}
+              className="mx-auto shadow-md"
+            />
+          </div>
         </Document>
       </div>
     </aside>

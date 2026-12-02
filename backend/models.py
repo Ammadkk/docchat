@@ -18,6 +18,7 @@ class DocumentBase(SQLModel):
     error: str | None = None
     page_count: int = 0
     chunk_count: int = 0
+    ocr_pages: int = 0  # pages whose text came from OCR (scans) rather than the PDF text layer
     size_bytes: int = 0
     created_at: datetime = Field(default_factory=utcnow)
 

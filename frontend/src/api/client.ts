@@ -7,6 +7,7 @@ export interface DocumentInfo {
   error: string | null;
   page_count: number;
   chunk_count: number;
+  ocr_pages: number; // pages read via OCR (scans); text may contain recognition errors
   size_bytes: number;
   created_at: string;
 }

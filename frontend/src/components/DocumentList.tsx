@@ -31,7 +31,7 @@ export function DocumentList({ documents, selected, onToggle, onDelete, onOpen }
       {documents.map((doc) => (
         <li
           key={doc.id}
-          className="group flex items-center gap-2 rounded-md px-1.5 py-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800/60"
+          className="group flex animate-fade-up items-center gap-2 rounded-md px-1.5 py-1.5 transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800/60"
         >
           <input
             type="checkbox"
@@ -59,14 +59,17 @@ export function DocumentList({ documents, selected, onToggle, onDelete, onOpen }
                   ? "Processing…"
                   : doc.status === "failed"
                     ? (doc.error ?? "Failed")
-                    : `${doc.page_count} pages · ${doc.chunk_count} chunks · ${formatBytes(doc.size_bytes)}`}
+                    : `${doc.page_count} pages${doc.ocr_pages > 0 ? ` (${doc.ocr_pages} OCR)` : ""} · ${doc.chunk_count} chunks · ${formatBytes(doc.size_bytes)}`}
               </span>
             </span>
           </button>
-          <StatusIcon doc={doc} />
+          {/* Keyed by status so the icon pops in when processing finishes. */}
+          <span key={doc.status} className="flex animate-pop">
+            <StatusIcon doc={doc} />
+          </span>
           <button
             onClick={() => onDelete(doc)}
-            className="text-zinc-400 opacity-0 group-hover:opacity-100 hover:text-red-500 focus:opacity-100"
+            className="text-zinc-400 opacity-0 transition-opacity group-hover:opacity-100 hover:text-red-500 focus:opacity-100"
             aria-label={`Delete ${doc.filename}`}
           >
             <Trash2 className="size-4" />

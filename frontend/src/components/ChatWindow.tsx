@@ -68,7 +68,7 @@ export function ChatWindow({
     <div className="flex min-h-0 flex-1 flex-col">
       <div ref={scrollRef} className="scrollbar-thin min-h-0 flex-1 overflow-y-auto">
         {messages.length === 0 ? (
-          <div className="mx-auto flex h-full max-w-xl flex-col items-center justify-center px-6 text-center">
+          <div className="mx-auto flex h-full max-w-xl animate-fade-up flex-col items-center justify-center px-6 text-center">
             <FileSearch className="mb-3 size-10 text-indigo-500" />
             <h2 className="text-xl font-semibold">Chat with your PDFs</h2>
             <p className="mt-1 text-sm text-zinc-500">
@@ -78,11 +78,12 @@ export function ChatWindow({
             </p>
             {hasReadyDocs && (
               <div className="mt-6 grid w-full gap-2">
-                {EXAMPLES.map((q) => (
+                {EXAMPLES.map((q, i) => (
                   <button
                     key={q}
                     onClick={() => onSend(q)}
-                    className="rounded-lg border border-zinc-200 px-4 py-2 text-left text-sm hover:border-indigo-400 hover:bg-indigo-50 dark:border-zinc-800 dark:hover:bg-indigo-950/30"
+                    style={{ animationDelay: `${120 + i * 70}ms` }}
+                    className="animate-fade-up rounded-lg border border-zinc-200 px-4 py-2 text-left text-sm transition-[border-color,background-color,transform] duration-150 hover:-translate-y-px hover:border-indigo-400 hover:bg-indigo-50 active:translate-y-0 dark:border-zinc-800 dark:hover:bg-indigo-950/30"
                   >
                     {q}
                   </button>
@@ -101,11 +102,11 @@ export function ChatWindow({
 
       <form onSubmit={submit} className="mx-auto w-full max-w-3xl px-4 pb-4">
         {filterCount > 0 && (
-          <p className="mb-1 px-1 text-xs text-indigo-600 dark:text-indigo-400">
+          <p className="mb-1 animate-fade-in px-1 text-xs text-indigo-600 dark:text-indigo-400">
             Asking only {filterCount} selected document{filterCount > 1 ? "s" : ""}
           </p>
         )}
-        <div className="flex items-end gap-2 rounded-2xl border border-zinc-300 bg-white p-2 shadow-sm focus-within:border-indigo-500 dark:border-zinc-700 dark:bg-zinc-900">
+        <div className="flex items-end gap-2 rounded-2xl border border-zinc-300 bg-white p-2 shadow-sm transition-[border-color,box-shadow] duration-200 focus-within:border-indigo-500 focus-within:ring-4 focus-within:ring-indigo-500/10 dark:border-zinc-700 dark:bg-zinc-900">
           <textarea
             ref={textareaRef}
             value={input}
@@ -120,7 +121,7 @@ export function ChatWindow({
             <button
               type="button"
               onClick={onStop}
-              className="flex size-9 shrink-0 items-center justify-center rounded-full bg-zinc-800 text-white hover:bg-zinc-700 dark:bg-zinc-200 dark:text-zinc-900"
+              className="flex size-9 shrink-0 animate-pop items-center justify-center rounded-full bg-zinc-800 text-white transition-[background-color,transform] duration-150 hover:bg-zinc-700 active:scale-90 dark:bg-zinc-200 dark:text-zinc-900"
               aria-label="Stop generating"
             >
               <Square className="size-3.5 fill-current" />
@@ -130,8 +131,10 @@ export function ChatWindow({
               type="submit"
               disabled={!canSend}
               className={cn(
-                "flex size-9 shrink-0 items-center justify-center rounded-full text-white transition-colors",
-                canSend ? "bg-indigo-600 hover:bg-indigo-500" : "bg-zinc-300 dark:bg-zinc-700",
+                "flex size-9 shrink-0 animate-pop items-center justify-center rounded-full text-white transition-[background-color,transform] duration-150",
+                canSend
+                  ? "bg-indigo-600 hover:bg-indigo-500 active:scale-90"
+                  : "bg-zinc-300 dark:bg-zinc-700",
               )}
               aria-label="Send"
             >
