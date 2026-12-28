@@ -1,6 +1,6 @@
 # DocChat
 
-**Chat with your PDFs, fully local and free.** Upload documents and ask questions. You get answers with clickable citations that open the exact page with the source passage highlighted. When the answer isn't in your documents, DocChat says so instead of making something up.
+**Chat with your PDFs, fully local and free.** Upload documents and ask questions. You get answers with clickable citations that open the PDF at the source passage, highlighted. When the answer isn't in your documents, DocChat is designed to say so instead of guessing. See [Results](#results) for how well this works in practice.
 
 ![DocChat screenshot](docs/screenshot.png)
 
@@ -8,8 +8,8 @@ Built from scratch, with no LangChain or LlamaIndex, so every stage of the RAG p
 
 ## Features
 
-- **Citations you can verify.** Every factual sentence ends with `[n]`. Click it to open the PDF at that page with the passage highlighted.
-- **Honest "not found".** Two guards stop hallucinated answers: a similarity threshold before the LLM is called, and a `NOT_FOUND` sentinel the model can return.
+- **Citations you can verify.** Every factual sentence ends with `[n]`. Click it to open the PDF at the cited passage, highlighted. A passage can span more than one page.
+- **Honest "not found".** Two guards reduce hallucinated answers: a similarity threshold before the LLM is called, and a `NOT_FOUND` sentinel the model can return.
 - **Citation checking.** Each cited sentence is compared with its source chunk. Weakly supported claims are flagged as *low confidence*.
 - **Hybrid search.** Dense vectors (bge-small) plus BM25 keyword search, merged with Reciprocal Rank Fusion. An optional cross-encoder reranker can be switched on.
 - **Semantic cache.** A question that means the same as an earlier one ("How long is the warranty period?" after "How long is the warranty?") gets the earlier answer instantly, without calling the LLM. A strict 0.93 similarity threshold, per-document-selection scoping and a "numbers must match" rule keep "revenue in 2023" from returning the 2024 answer. The cache is cleared whenever a PDF is added or removed.
@@ -131,10 +131,60 @@ pytest                                   # unit tests (no LLM needed)
 python cli.py ingest path/to/file.pdf    # try the pipeline from the terminal
 python cli.py ask "What is the main conclusion?"
 
-# Evals: copy evals/dataset.example.json to evals/dataset.json and write your questions
-python -m evals.run_evals                # writes evals/results.md
+# Evals: evals/dataset.json holds the 30 questions used in Results (upload the same PDFs first).
+# For your own documents, start from evals/dataset.example.json and pass --dataset path/to/file.json
+python -m evals.run_evals                # overwrites evals/results.md
 python -m evals.run_evals --retrieval-only
 ```
+
+## Results
+
+Baseline from December 2026, using `qwen2.5:3b` on a CPU-only laptop and the default settings.
+
+**Test set:** 30 questions about the public climate plans of three cities, Tallinn (62 pages), Porto (204 pages) and Tampere (174 pages). 24 questions have an answer in the plans and 6 do not. The questions, expected answers and page numbers are in [`dataset.json`](backend/evals/dataset.json).
+
+### Retrieval (24 answerable questions)
+
+| Method | Expected page in top 5 | MRR |
+|---|---|---|
+| Dense only | 23 / 24 | 0.81 |
+| **Hybrid (default)** | **23 / 24** | **0.86** |
+| Hybrid + reranker | 22 / 24 | 0.81 |
+
+The reranker was much slower and did not improve the results here, so it stays off by default. The gaps are only one or two questions, too small to show that one method is better in general.
+
+### Answers
+
+| Measure | Score |
+|---|---|
+| Says "not found" when the answer is not in the documents | 6 / 6 |
+| Cites an expected page | 20 / 24 |
+| Correct, according to the LLM judge | 22 / 24 |
+| Faithful to the sources, according to the LLM judge | 21 / 24 |
+| **Fully correct, after manual review** | **16 / 24** |
+| Partly correct, after manual review | 5 / 24 |
+| Wrong, after manual review | 3 / 24 |
+
+**The LLM judge was too generous.** It is the same small model that writes the answers, and it accepted some that contained mistakes. The manual review is the more reliable score. Every answer and its mark is in [`review.md`](backend/evals/review.md).
+
+What went wrong:
+
+- **False "not found" (2).** The model missed Tallinn's 40% emissions target and its transport target, although both were in the passages it was given.
+- **Wrong number (1).** It said Tampere owns 7,000 hectares of forest instead of 7,500.
+- **Added errors (2).** It gave the right number of new electric buses in Porto, then invented a fleet total. It also added 228 and 538 and got 763.
+- **Incomplete or mixed answers (2).** Tallinn's public transport plans and climate risks.
+- **Wrong citation (1).** A correct date was linked to a passage that does not contain it.
+
+In all three wrong answers, retrieval had found the right page. The main weakness is the small language model, not the search.
+
+## Limitations
+
+- **Check important answers against the source.** DocChat can misread numbers, do faulty arithmetic or miss an answer that is there. The citations exist to make checking easy.
+- **The support score is not proof.** It measures how similar a sentence is to its source, so a wrong number can still score well.
+- **English only.** The embedding model is trained for English, which excludes people whose documents are in other languages.
+- **Small test set.** 30 questions on three documents, with one run per question. The questions were written from the plans themselves, so real users will probably phrase theirs less neatly.
+- **No user testing yet.** The evaluation measures answers, not whether the tool helps people understand a climate plan.
+- **Slow without a GPU.** Answering and grading took about 1.5 to 2 minutes per question on the test laptop.
 
 ## Troubleshooting
 
@@ -166,8 +216,9 @@ frontend/src/
 
 ## Roadmap
 
-- [ ] Eval results on public PDFs (dataset of 30–50 questions)
-- [ ] Tune the similarity threshold, chunk size and reranker
+- [x] Eval results on public PDFs (30 questions, see [Results](#results))
+- [ ] Compare larger LLMs on the same questions
+- [ ] Tune the chunk size and prompts
 - [ ] Settings panel (model, top-k, reranker)
 - [x] OCR for scanned PDFs (RapidOCR, free and offline)
 - [ ] Docker Compose (backend + Ollama + frontend)

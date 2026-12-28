@@ -1,7 +1,8 @@
 """Measure retrieval and answer quality.
 
 1. Upload your test PDFs through the app (or `python cli.py ingest file.pdf`).
-2. Copy evals/dataset.example.json to evals/dataset.json and write 30-50 questions.
+2. evals/dataset.json holds the climate-plan questions from the README. For your own
+   documents, start from evals/dataset.example.json and pass --dataset path/to/file.json.
 3. Run from the backend folder:
 
     python -m evals.run_evals                 # retrieval + answers + LLM judge
@@ -30,7 +31,11 @@ CONFIGS = {
 
 
 def is_hit(chunk: dict, case: dict) -> bool:
-    return chunk["filename"] == case["filename"] and chunk["page_start"] <= case["page"] <= chunk["page_end"]
+    """`page` is one page number, or a list when several pages state the answer."""
+    pages = case["page"] if isinstance(case["page"], list) else [case["page"]]
+    return chunk["filename"] == case["filename"] and any(
+        chunk["page_start"] <= p <= chunk["page_end"] for p in pages
+    )
 
 
 def retrieval_metrics(cases: list[dict], k: int) -> dict[str, dict]:

@@ -1,0 +1,182 @@
+[
+  {
+    "question": "What is Tallinn's greenhouse gas reduction target for 2030?",
+    "expected_answer": "A 40% reduction by 2030 compared with the base year 2007.",
+    "filename": "talinn_climate_plan.pdf",
+    "page": [4, 8, 11, 15, 17, 23]
+  },
+  {
+    "question": "By what year does Tallinn aim to be climate neutral?",
+    "expected_answer": "2050.",
+    "filename": "talinn_climate_plan.pdf",
+    "page": [4, 8, 10]
+  },
+  {
+    "question": "What does Tallinn plan to do about public transport?",
+    "expected_answer": "Make it free of fossil fuels by 2035, develop a new route network, create convenient transfer nodes, and improve stops and vehicles.",
+    "filename": "talinn_climate_plan.pdf",
+    "page": [23, 25, 26, 27]
+  },
+  {
+    "question": "When will public transport in Tallinn be free of fossil fuels?",
+    "expected_answer": "By 2035.",
+    "filename": "talinn_climate_plan.pdf",
+    "page": [23, 27]
+  },
+  {
+    "question": "How many street lights does Tallinn have, and how many of them are LED?",
+    "expected_answer": "About 64,000 street luminaires, of which 14,000 are LED (2020).",
+    "filename": "talinn_climate_plan.pdf",
+    "page": 32
+  },
+  {
+    "question": "By how much must Tallinn's transport sector cut its emissions?",
+    "expected_answer": "By 495 kt of CO2 equivalent, or 72%.",
+    "filename": "talinn_climate_plan.pdf",
+    "page": 23
+  },
+  {
+    "question": "What energy class must Tallinn's municipal buildings reach when they are renovated?",
+    "expected_answer": "At least energy class C.",
+    "filename": "talinn_climate_plan.pdf",
+    "page": 19
+  },
+  {
+    "question": "What are the most important climate risks for Tallinn?",
+    "expected_answer": "Coastal flooding and storms, heat islands, and floods caused by precipitation (medium-level risks).",
+    "filename": "talinn_climate_plan.pdf",
+    "page": 40
+  },
+  {
+    "question": "What is Porto's emissions reduction target for 2030?",
+    "expected_answer": "An 85% reduction compared with 2019.",
+    "filename": "porto_climate_plan.pdf",
+    "page": [2, 9, 37, 38, 158]
+  },
+  {
+    "question": "How much greenhouse gas did Porto emit in 2019?",
+    "expected_answer": "About 937 ktCO2eq.",
+    "filename": "porto_climate_plan.pdf",
+    "page": [2, 20, 26]
+  },
+  {
+    "question": "Which sectors will most of Porto's residual emissions come from in 2030?",
+    "expected_answer": "Mainly transport, followed by waste.",
+    "filename": "porto_climate_plan.pdf",
+    "page": [3, 112]
+  },
+  {
+    "question": "How many electric buses does STCP plan to acquire by 2027?",
+    "expected_answer": "171.",
+    "filename": "porto_climate_plan.pdf",
+    "page": 88
+  },
+  {
+    "question": "How many new trees and shrubs does the Porto City Park expansion add?",
+    "expected_answer": "Around 2,800.",
+    "filename": "porto_climate_plan.pdf",
+    "page": 102
+  },
+  {
+    "question": "How much renewable electricity could LIPOR's renewable energy community supply each year?",
+    "expected_answer": "84.6 GWh per year.",
+    "filename": "porto_climate_plan.pdf",
+    "page": 80
+  },
+  {
+    "question": "How many cities and regions are in the Portuguese climate neutrality network?",
+    "expected_answer": "21.",
+    "filename": "porto_climate_plan.pdf",
+    "page": [18, 137]
+  },
+  {
+    "question": "How many subscribers does the Porto Climate Pact have?",
+    "expected_answer": "228 institutional and 538 individual subscribers.",
+    "filename": "porto_climate_plan.pdf",
+    "page": [2, 10, 158]
+  },
+  {
+    "question": "What is Tampere's emissions reduction target for 2030?",
+    "expected_answer": "An 80% reduction compared with 1990, with the remaining 20% offset.",
+    "filename": "tampere_climate_plan.pdf",
+    "page": [3, 7, 14, 27, 79, 80, 81, 99, 103, 104, 105, 109]
+  },
+  {
+    "question": "What were Tampere's baseline emissions in 1990?",
+    "expected_answer": "1,300,000 t CO2e.",
+    "filename": "tampere_climate_plan.pdf",
+    "page": 18
+  },
+  {
+    "question": "What share of trips in Tampere should use sustainable transport by 2030?",
+    "expected_answer": "69%.",
+    "filename": "tampere_climate_plan.pdf",
+    "page": [49, 80, 108, 119, 164]
+  },
+  {
+    "question": "What is Tampere's municipal waste recycling target for 2030?",
+    "expected_answer": "60%.",
+    "filename": "tampere_climate_plan.pdf",
+    "page": [50, 143]
+  },
+  {
+    "question": "By when will Tampere switch to smart outdoor lighting?",
+    "expected_answer": "By 2025.",
+    "filename": "tampere_climate_plan.pdf",
+    "page": 139
+  },
+  {
+    "question": "How many hectares of forest does the city of Tampere own?",
+    "expected_answer": "About 7,500 hectares.",
+    "filename": "tampere_climate_plan.pdf",
+    "page": 153
+  },
+  {
+    "question": "How large an emissions cut will the measures in Tampere's roadmap achieve by 2030?",
+    "expected_answer": "Around 73%, which falls short of the 80% target.",
+    "filename": "tampere_climate_plan.pdf",
+    "page": [3, 7, 42, 80, 98, 99, 160]
+  },
+  {
+    "question": "What net financial benefit will the city of Tampere get from the shift to sustainable transport?",
+    "expected_answer": "EUR 66 million in 2023-2030.",
+    "filename": "tampere_climate_plan.pdf",
+    "page": 165
+  },
+  {
+    "question": "Where will Tampere build its nuclear power plant?",
+    "expected_answer": "NOT_FOUND",
+    "filename": null,
+    "page": null
+  },
+  {
+    "question": "What is Helsinki's emissions reduction target for 2030?",
+    "expected_answer": "NOT_FOUND",
+    "filename": null,
+    "page": null
+  },
+  {
+    "question": "How many electric ferries will Tallinn buy?",
+    "expected_answer": "NOT_FOUND",
+    "filename": null,
+    "page": null
+  },
+  {
+    "question": "How many offshore wind turbines will Tallinn install?",
+    "expected_answer": "NOT_FOUND",
+    "filename": null,
+    "page": null
+  },
+  {
+    "question": "How many cruise ships does Porto expect to receive in 2030?",
+    "expected_answer": "NOT_FOUND",
+    "filename": null,
+    "page": null
+  },
+  {
+    "question": "How much does a monthly public transport ticket cost in Tampere?",
+    "expected_answer": "NOT_FOUND",
+    "filename": null,
+    "page": null
+  }
+]
